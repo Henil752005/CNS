@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gyanmanjari - Emerald Dashboard</title>
+    
+    <!-- Outfit Font for a fresh modern feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Deep emerald-noir palette */
+            --bg-grad-1: #050d09;
+            --bg-grad-2: #0a1a12;
+            --bg-grad-3: #122119;
+            
+            /* Typography */
+            --text-main: #d4e7dc;
+            --text-value: #edf5f0;
+            --text-label: #7fa892;
+            
+            /* UI Elements */
+            --card-glass: rgba(16, 185, 129, 0.04);
+            --card-border: rgba(16, 185, 129, 0.12);
+            --grid-glass: rgba(16, 185, 129, 0.03);
+            --grid-border: rgba(16, 185, 129, 0.08);
+            
+            /* Smooth realistic shadows */
+            --shadow-card: 0 24px 48px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.15);
+            
+            /* Animations */
+            --transition-main: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 50%, var(--bg-grad-3) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated mesh gradient orbs */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(80px);
+            animation: float 12s ease-in-out infinite;
+        }
+
+        body::before {
+            top: -10%; left: -10%;
+            width: 50vw; height: 50vh;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+        }
+
+        body::after {
+            bottom: -15%; right: -10%;
+            width: 45vw; height: 45vh;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.06) 0%, transparent 70%);
+            animation-delay: -6s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-20px, 15px) scale(0.95); }
+        }
+
+        /* 
+         * MAIN CONTAINER
+         */
+        .dashboard-wrapper {
+            width: 100%;
+            max-width: 800px;
+            animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(16px) saturate(1.2);
+            -webkit-backdrop-filter: blur(16px) saturate(1.2);
+            border-radius: 24px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-card),
+                inset 0 1px 1px rgba(16, 185, 129, 0.06);
+            padding: 48px;
+        }
+
+        /* 
+         * HEADER SECTION
+         */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 260px;
+            height: 80px;
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .logo-box svg {
+            width: 32px;
+            height: 32px;
+            color: #10b981;
+        }
+
+        .title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-value);
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+        }
+
+        /* 
+         * INFO GRID (2 Columns)
+         */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .grid-card {
+            background: var(--grid-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid var(--grid-border);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+            transition: var(--transition-main);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle shimmer on hover */
+        .grid-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.04), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .grid-card:hover::before {
+            left: 100%;
+        }
+
+        .grid-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(16, 185, 129, 0.2);
+            background: rgba(16, 185, 129, 0.06);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .icon-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            background: rgba(16, 185, 129, 0.06);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+        }
+
+        .icon-wrap svg { 
+            width: 20px; 
+            height: 20px; 
+            stroke-width: 2; 
+        }
+
+        /* Accent tints for Icons */
+        .color-emerald .icon-wrap svg { color: #34d399; }
+        .color-amber .icon-wrap svg { color: #fbbf24; }
+        .color-teal .icon-wrap svg { color: #2dd4bf; }
+        .color-rose .icon-wrap svg { color: #fb7185; }
+
+        /* Card Content Base */
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-label);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 4px;
+        }
+
+        .value {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-value);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* 
+         * BUTTONS
+         */
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: var(--transition-main);
+            text-align: center;
+            box-shadow: 
+                0 4px 8px rgba(0, 0, 0, 0.2), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Fresh gradient buttons */
+        .btn-emerald { background: linear-gradient(180deg, #34d399 0%, #059669 100%); }
+        .btn-amber { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); color: #1a1a1a; }
+        .btn-teal { background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%); }
+
+        .btn:hover {
+            transform: scale(1.04) translateY(-2px); 
+            filter: brightness(1.12);
+            box-shadow: 
+                0 8px 16px rgba(0, 0, 0, 0.3), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+            filter: brightness(0.9);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.25);
+        }
+
+        /* 
+         * RESPONSIVE BREAKPOINTS
+         */
+        @media (max-width: 768px) {
+            .main-card {
+                padding: 32px 24px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .action-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .btn {
+                padding: 16px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <main class="main-card">
+            
+            <header class="header">
+                <div class="logo-box">
+                    <img src="gmiu.png" alt="Gyanmanjari Innovative University Logo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px; padding: 4px;">
+                </div>
+                <h1 class="title">Gyanmanjari Innovative University</h1>
+            </header>
+
+            <section class="info-grid">
+                
+                <!-- 1. Developer -->
+                <div class="grid-card color-emerald">
+                    <div class="icon-wrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <span class="label">Developer</span>
+                        <strong class="value"> Henil B Vaghani </strong>
+                    </div>
+                </div>
+
+                <!-- 2. Enrollment Number -->
+                <div class="grid-card color-amber">
+                    <div class="icon-wrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" />
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <span class="label">Enrollment No</span>
+                        <strong class="value">20230905090013</strong>
+                    </div>
+                </div>
+
+                <!-- 3. Subject -->
+                <div class="grid-card color-teal">
+                    <div class="icon-wrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <span class="label">Subject</span>
+                        <strong class="value" title="Cryptography and Network Security">Cryptography and Network Security</strong>
+                    </div>
+                </div>
+
+                <!-- 4. Code -->
+                <div class="grid-card color-rose">
+                    <div class="icon-wrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <span class="label">Code</span>
+                        <strong class="value">BETIT16326</strong>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="action-buttons">
+                <button class="btn btn-emerald" onclick="window.location.href='ala1.html'">ALA 1</button>
+                <button class="btn btn-amber" onclick="window.location.href='ala2.html'">ALA 2</button>
+                <button class="btn btn-teal" onclick="window.location.href='ala3.html'">ALA 3</button>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
